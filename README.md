@@ -106,4 +106,4 @@ Data: [Pakistan's Largest E-Commerce Dataset](https://www.kaggle.com/datasets/zu
 
 ## Author
 **Md. Ashek Mahmud Shuda** · Data Analyst · https://www.linkedin.com/in/ashekmahmudshuda/ · shudaash@gmail.com, ashekms101@gmail.com
-Open to freelance and contract work in Data Analytics, Data Visualization, Data Cleaning, Data Entry.
+Open to freelance and contract work in Data Analytics, Data Visualization, Data Cleaning & Formating, Data Entry.
