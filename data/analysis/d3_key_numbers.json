@@ -1,0 +1,14 @@
+{
+  "revenue": 1335522018.7599998,
+  "net_revenue": 1201866304.7157998,
+  "orders": 408782,
+  "completed_orders": 205934,
+  "aov": 6485.194376644943,
+  "cancel_rate": 0.36368039688635995,
+  "refund_rate": 0.13003997240583,
+  "repeat_rate_of_buyers_purchase_days": 0.27422124725791286,
+  "repeat_rate_of_buyers_by_orders": 0.35339392040112816,
+  "target_attainment": 2.371421473376208,
+  "data_start": "2016-07-01",
+  "data_end": "2018-08-28"
+}
