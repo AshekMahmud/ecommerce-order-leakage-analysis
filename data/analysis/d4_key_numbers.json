@@ -1,0 +1,26 @@
+{
+  "baseline": {
+    "orders": 408782,
+    "cancelled_orders": 148666,
+    "completed_orders": 205934,
+    "revenue": 1335522018.7599998,
+    "cancel_rate": 0.36368039688635995
+  },
+  "scenario_20pct_cancellation_cut": {
+    "orders_avoided": 29733.200000000004,
+    "extra_completed": 25728.729484332893,
+    "revenue_low": 274100645.137585,
+    "revenue_base": 332729803.55938333,
+    "revenue_high": 391358961.98118174
+  },
+  "powerbi_whatif_formula": "Recovered revenue = reduction% x cancelled orders x completion share x order value (low=avg completed AOV, high=avg cancelled order value, base=midpoint), calculated per payment method and summed",
+  "model": {
+    "auc_heldout": 0.8508495062637644,
+    "pseudo_r2": 0.2980876742682804
+  },
+  "recommendations": [
+    "Cut cancellations in the Electronics category group",
+    "Cut cancellations on high-value orders (25K+ PKR)",
+    "Cut cancellations on Payaxis orders"
+  ]
+}

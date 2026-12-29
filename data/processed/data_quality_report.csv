@@ -1,0 +1,62 @@
+stage,check,status,value,detail
+extract,raw shape,INFO,"1,048,575 x 26",Pakistan Largest Ecommerce Dataset.csv
+clean,junk 'Unnamed' columns are fully empty,PASS,5 found,dropped
+clean,sentinel -> NaN in 'status',INFO,4,
+clean,sentinel -> NaN in 'category_name',INFO,7850,
+clean,sentinel -> NaN in 'sales_commission_code',INFO,339001,
+clean,sentinel -> NaN in 'bi_status',INFO,1,
+clean,blank rows dropped,INFO,"464,051","584,524 rows remain"
+clean,all 'created_at' values parsed as dates,PASS,0 unparsed,
+clean,all 'working_date' values parsed as dates,PASS,0 unparsed,
+clean,every status value is in STATUS_GROUP_MAP,PASS,unmapped: [],mapped to 'unknown'
+clean,status_group = completed,INFO,"312,628",53.5%
+clean,status_group = cancelled,INFO,"201,259",34.4%
+clean,status_group = refunded,INFO,"67,579",11.6%
+clean,status_group = other,INFO,"3,039",0.5%
+clean,status_group = unknown,INFO,19,0.0%
+clean,exact duplicate rows dropped,INFO,0,
+clean,no repeated item_id with different content,PASS,0,kept first occurrence
+clean,rows missing an essential field,PASS,0,"dropped; fields: ['item_id', 'order_id', 'created_at', 'price', 'qty_ordered']"
+clean,customer_id missing,WARN,11 rows (0.002%),kept in fact (revenue counts); excluded from dim_customer
+clean,sales_commission_code null share,INFO,81.5%,kept
+grain,lines / orders,INFO,"584,524 / 408,782",1.43 lines per order
+grain,grand_total repeats within an order (order-level field),PASS,100.0% of orders,summing grand_total per line would double count
+grain,orders where grand_total = sum(price*qty - discount),INFO,81.0%,remainder = shipping / fees / rounding
+grain,orders with mixed line statuses,INFO,0.00%,
+derive,source 'year' agrees with created_at,PASS,0 mismatches,column rebuilt from created_at
+derive,source 'month' agrees with created_at,PASS,0 mismatches,column rebuilt from created_at
+derive,source 'm_y' agrees with created_at,PASS,0 mismatches,column rebuilt from created_at
+derive,source 'fy' agrees with created_at,PASS,0 mismatches,column rebuilt from created_at
+derive,source 'working_date' agrees with created_at,PASS,0 mismatches,column dropped
+derive,"outlier cap (completed lines, percentile 99.9%)",INFO,"101,699 PKR",2826 lines flagged
+derive,'completed' statuses match targets.xlsx,PASS,"['closed', 'complete', 'paid', 'received']","targets.xlsx says ['closed', 'complete', 'paid', 'received']"
+derive,outlier cap matches targets.xlsx (+/-1%),PASS,"101,699 PKR","targets.xlsx says 101,699. Set ETLConfig.outlier_cap_override if you want to force it"
+dim_date,calendar built,INFO,792 days,2016-07-01 to 2018-08-31; 39 holidays
+enrich,every category found in category_groups sheet,PASS,unmatched: [],"kept under original label, group = Unknown"
+enrich,orders-lines on a holiday,INFO,2.7%,
+dim_customer,customers,INFO,"115,326",24.4% repeat buyers
+dim_customer,customer_since = month of first order,INFO,100.0%,informational
+final,row reconciliation raw - dropped = fact rows,PASS,"1,048,575 - 464,051 blank - 0 dup - 0 invalid = 584,524","fact has 584,524"
+final,item_id is unique,PASS,"584,524 rows",
+final,no nulls in key fact columns,PASS,0,
+final,price > 0,WARN,2232 rows <= 0,
+final,qty_ordered > 0,PASS,0 rows <= 0,
+final,discount_amount >= 0,WARN,3 negative,
+final,discount <= gross revenue,WARN,9713 lines,flagged only; net_revenue floored at 0
+final,extreme quantities (qty >= 500),INFO,11,kept; bulk/B2B orders
+final,order_date within 2016-07-01..2018-08-31,PASS,0 rows outside,observed 2016-07-01 to 2018-08-28
+final,MV equals price x qty (+/-1 PKR),PASS,0.00% differ,
+final,every fact customer_id exists in dim_customer,PASS,,
+final,every fact category exists in dim_category,PASS,,
+final,every fact date exists in dim_date,PASS,,
+final,every category_group exists in dim_category_group,PASS,,
+final,targets unique per month x category_group,PASS,0 duplicates,
+final,completed revenue ties out: fact = dim_customer + anonymous rows,PASS,"1,335,522,019 PKR",
+final,one first-line flag per order,PASS,"408,782 orders",
+final,data dictionary covers every fact column,PASS,,
+load,fact_orders.csv under GitHub's file-size limit,WARN,148.9 MB,add to .gitignore or use Git LFS
+load,dim_customer.csv under GitHub's file-size limit,PASS,8.8 MB,
+load,dim_category.csv under GitHub's file-size limit,PASS,0.0 MB,
+load,dim_category_group.csv under GitHub's file-size limit,PASS,0.0 MB,
+load,dim_date.csv under GitHub's file-size limit,PASS,0.1 MB,
+load,fact_targets.csv under GitHub's file-size limit,PASS,0.0 MB,
