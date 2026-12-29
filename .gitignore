@@ -1,0 +1,16 @@
+# Data: regenerate with etl/etl.py (fact_orders.csv is ~150 MB, above GitHub's 100 MB limit)
+data/raw/*
+!data/raw/targets.xlsx
+data/processed/
+
+# Logs and caches
+logs/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+*.log
+
+# Power BI temp files
+*.pbi*
+~$*
