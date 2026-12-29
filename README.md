@@ -3,7 +3,7 @@
 **Revenue, cancellation and customer-retention analysis of 408,782 orders from Pakistan's largest public e-commerce dataset (Jul 2016 – Aug 2018).**
 Python (ETL, statistics, regression) · Excel (targets and assumptions) · Power BI (3-page dashboard)
 
-![Executive overview](docs/images/dashboard_page1_overview.png)
+![Executive overview](dashboard/Overview.png)
 
 > **One-page summary for non-technical readers:** [`docs/Order_Leakage_Executive_Summary.pdf`](docs/Order_Leakage_Executive_Summary.pdf)
 > **3–5 minute walkthrough video:** [add link]  ·  **Live dashboard (optional):** [add Power BI link]
@@ -39,9 +39,9 @@ Cutting cancellations by **20%** would avoid about 29,700 cancelled orders and a
 ## Dashboard
 | Page 1: Executive overview | Page 2: Cancellation & discount drivers | Page 3: What-if scenario |
 |---|---|---|
-| ![p1](docs/images/dashboard_page1_overview.png) | ![p2](docs/images/dashboard_page2_drivers.png) | ![p3](docs/images/dashboard_page3_whatif.png) |
+| ![p1](dashboard/Overview.png) | ![p2](dashboard/Drivers.png) | ![p3](dashboard/What-if.png) |
 
-The `.pbix` is in [`dashboard/`](dashboard/). Model and every DAX measure: [`dashboard/DAX_and_model.md`](dashboard/DAX_and_model.md).
+The `.pbix` is in [`dashboard/`](dashboard/Order_Leakage_Dashboard.pbix). Model and every DAX measure: [`dashboard/DAX_and_model.md`](dashboard/DAX_and_model.md).
 
 ## Architecture
 ```mermaid
