@@ -6,7 +6,7 @@ Python (ETL, statistics, regression) · Excel (targets and assumptions) · Power
 ![Executive overview](dashboard/Overview.png)
 
 > **One-page summary for non-technical readers:** [`docs/Order_Leakage_Executive_Summary.pdf`](docs/Order_Leakage_Executive_Summary.pdf)
-> **3–5 minute walkthrough video:** [add link]  ·  **Live dashboard (optional):** [add Power BI link]
+> **3–5 minute walkthrough video:** [add link]  ·  **Live dashboard:** https://app.powerbi.com/groups/me/reports/46a16467-4b4f-4939-8d63-da0e680e2504/1c9bab10426b64bc5afa?experience=power-bi
 
 ---
 
