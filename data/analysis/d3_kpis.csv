@@ -1,0 +1,16 @@
+KPI,Value
+"Revenue (completed, capped)","PKR 1,335.5M"
+Net revenue (after discounts),"PKR 1,201.9M"
+Orders placed,"408,782"
+Completed orders,"205,934"
+Average order value (AOV),"PKR 6,485"
+Cancellation rate,36.4%
+Refund rate,13.0%
+Non-completion rate (cancelled + refunded),49.4%
+Customers (with an ID),"115,326"
+Customers with >= 1 completed order,"79,775"
+"Repeat rate (2+ purchase days, of buyers)",27.4%
+"Repeat rate by orders (reference, overstated by same-day orders)",35.3%
+Revenue per buying customer,"PKR 16,741"
+Order value placed (capped GMV),"PKR 3,968.8M"
+Share of placed value that completed,33.7%

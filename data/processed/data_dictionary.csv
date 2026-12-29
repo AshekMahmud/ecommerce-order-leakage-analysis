@@ -1,0 +1,37 @@
+column,description
+item_id,Order line (item) ID. Unique key of the fact table.
+order_id,Order number (source: increment_id). One order has 1..n lines.
+order_date,Order date (source: created_at).
+order_month,First day of the order month. Join key to dim_date / fact_targets.
+year,Calendar year (rebuilt from order_date).
+month,Calendar month number (rebuilt from order_date).
+year_month,Label YYYY-MM for sorting.
+fiscal_year,Fiscal year label; FY starts in July (Jul 2016 = FY17).
+sku,Product SKU.
+category_name,Standardised category (source: category_name_1).
+category_group,Broader group from targets.xlsx > category_groups.
+status,Original order-line status.
+bi_status,Original BI status (#REF! -> blank).
+status_group,completed / cancelled / refunded / other / unknown.
+is_completed,True when status_group = completed.
+is_cancelled,True when status_group = cancelled.
+is_refunded,True when status_group = refunded.
+payment_method,Payment method used.
+price,Unit price (PKR).
+qty_ordered,Quantity ordered on the line.
+gross_revenue,"price x qty_ordered (uncapped, any status)."
+gross_revenue_capped,"gross_revenue capped at the outlier threshold (flagged, not deleted)."
+is_outlier,True when gross_revenue exceeded the cap.
+completed_revenue,"gross_revenue_capped for completed lines, else 0. Same definition as targets.xlsx."
+discount_amount,Discount on the line (PKR).
+discount_pct,"discount_amount / gross_revenue, clipped to 0..1."
+discount_level,Discount band for the cancellation-by-discount analysis.
+net_revenue,"completed_revenue - discount_amount, floored at 0."
+grand_total,Order total repeated on every line of the order. Do NOT sum.
+order_grand_total,grand_total on the first line of each order only (safe to sum).
+order_line_count,Number of lines in the order.
+is_first_line_in_order,True on exactly one line per order. Count these to count orders.
+mv,Source MV column converted to numeric (audit field).
+sales_commission_code,Sales commission / referral code (blank = none).
+customer_id,Customer key. Blank for a handful of rows. Join to dim_customer.
+is_holiday,True when order_date is a public holiday in Pakistan.
