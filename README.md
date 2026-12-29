@@ -79,30 +79,6 @@ flowchart LR
 - **No real targets exist.** The benchmark is an assumed +10% on the same month last year, so "237% of benchmark" means "grew far faster than 10%", not "beat a plan".
 - **Outliers** are capped, flagged and never deleted.
 
-## Repository structure
-```
-ecommerce-order-leakage-analysis/
-├─ README.md
-├─ requirements.txt
-├─ etl/etl.py                      # raw data -> clean star schema
-├─ notebooks/
-│  ├─ 02_etl_run_log.ipynb         # ETL run with logged checks
-│  ├─ 03_descriptive_diagnostic.ipynb
-│  ├─ 03b_data_audit.ipynb
-│  └─ 04_statistical_tests_scenarios.ipynb
-├─ dashboard/
-│  ├─ Order_Leakage_Dashboard.pbix
-│  └─ DAX_and_model.md
-├─ data/  (see data/README.md)
-│  ├─ raw/targets.xlsx
-│  └─ analysis/                    # result tables + key numbers (committed)
-├─ docs/
-│  ├─ Order_Leakage_Executive_Summary.pdf
-│  ├─ walkthrough_script.md
-│  └─ images/                      # charts + dashboard screenshots
-└─ tools/clean_notebook_metadata.py
-```
-
 ## How to run
 ```bash
 git clone https://github.com/YOUR_GITHUB_USERNAME/ecommerce-order-leakage-analysis.git
@@ -114,7 +90,7 @@ pip install -r requirements.txt
 #    data/raw/Pakistan Largest Ecommerce Dataset.csv
 # 2. Build the clean tables
 python etl/etl.py
-# 3. Run the notebooks in order: 03, 03b, 04 (jupyter lab)
+# 3. Run the notebooks in order: 03, 03b, 04 (google colab)
 ```
 **Google Colab:** upload the project folder to Drive and set `PROJECT_ROOT` (or use the default `My Drive/portfolio project`); the notebooks detect Colab automatically.
 **Power BI:** open the `.pbix`, then *Transform data > Data source settings > Change source* and point the CSV sources at your local `data/processed/` and `data/analysis/` folders.
@@ -129,5 +105,5 @@ python etl/etl.py
 Data: [Pakistan's Largest E-Commerce Dataset](https://www.kaggle.com/datasets/zusmani/pakistans-largest-ecommerce-dataset) by Zeeshan-ul-hassan Usmani (Kaggle). Check the licence on the dataset page before reuse.
 
 ## Author
-**[Your Name]** · Data Analyst · [LinkedIn URL] · [email]
-Open to freelance and contract work in e-commerce analytics: revenue leakage, cancellations, retention and dashboards.
+**Md. Ashek Mahmud Shuda** · Data Analyst · https://www.linkedin.com/in/ashekmahmudshuda/ · shudaash@gmail.com, ashekms101@gmail.com
+Open to freelance and contract work in Data Analytics, Data Visualization, Data Cleaning, Data Entry.
